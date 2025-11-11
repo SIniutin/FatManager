@@ -1,0 +1,57 @@
+# Ignore everything.
+*
+
+# Do not ignore source files.
+!*.cpp
+!*.cc
+!*.c
+
+!*.h
+!*.hpp
+
+!*.pro
+!*.qrc
+
+!src/
+!src/controller
+!src/controller/*.cpp
+!src/*.cpp
+!src/view
+!src/view/*.cpp
+!src/model
+!src/model/fatparser/
+!src/model/fatparser/*.cpp
+!src/*.c
+
+!translations/
+!translations/*.ts
+
+!include
+!include/controller
+!include/controller/*.hpp
+!include/view/
+!include/view/*.hpp
+!include/model/
+!include/model/fatparser/
+!include/model/fatparser/*.hpp
+!include/*.hpp
+
+!icons/
+!icons/*.png
+
+# Do not ignore clang-format file.
+!.clang-format
+
+# Do not ignore ignoring list.
+!.gitignore
+
+# Do not ignore attribuites.
+!.gitattributes
+
+# Do not ignore README.
+!README.md
+
+# Do not ignore classroom workflow for tests.
+!.github/
+!.github/workflows/
+!.github/workflows/classroom.yml

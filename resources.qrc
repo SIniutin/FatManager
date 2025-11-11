@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/">
+    <file>translations/ru.qm</file>
+    <file>translations/en.qm</file>
+  </qresource>
+</RCC>
