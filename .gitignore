@@ -9,8 +9,8 @@
 !*.h
 !*.hpp
 
-!*.pro
 !*.qrc
+!CMakeLists.txt
 
 !src/
 !src/controller
@@ -55,3 +55,7 @@
 !.github/
 !.github/workflows/
 !.github/workflows/classroom.yml
+
+!tests
+!tests/test_fatparser.cpp
+!tests/test_fatparser.cpp
