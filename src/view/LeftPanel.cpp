@@ -266,6 +266,8 @@ QVector< FileInfo > LeftPanel::collectSelection() const
 
 void LeftPanel::receiveFiles(const QVector< FileInfo > &files, bool move)
 {
+	Q_UNUSED(move)
+
 	QString targetDir = model->filePath(currentIndex());
 	if (!QFileInfo(targetDir).isDir())
 		targetDir = QFileInfo(targetDir).absolutePath();

@@ -9,6 +9,7 @@
 #include <QDebug>
 #include <QList>
 #include <QtEndian>
+#include <cstddef>
 
 namespace
 {
@@ -39,11 +40,12 @@ namespace
 		return sum;
 	}
 
-	inline void appendUcs2Block(QString& acc, const quint16* u, int n)
+	inline void appendUcs2Block(QString& acc, const fat::LfnEntry& entry, size_t offset, int n)
 	{
+		const uchar* u = reinterpret_cast< const uchar* >(&entry) + offset;
 		for (int i = 0; i < n; ++i)
 		{
-			const quint16 ch = qFromLittleEndian(u[i]);
+			const quint16 ch = qFromLittleEndian< quint16 >(u + i * sizeof(quint16));
 			if (ch == 0x0000 || ch == 0xFFFF)
 				break;
 			acc.append(QChar(ch));
@@ -56,9 +58,9 @@ namespace
 		for (int i = lfns.size() - 1; i >= 0; --i)
 		{
 			const fat::LfnEntry& s = lfns[i];
-			appendUcs2Block(out, reinterpret_cast< const quint16* >(s.name1), 5);
-			appendUcs2Block(out, reinterpret_cast< const quint16* >(s.name2), 6);
-			appendUcs2Block(out, reinterpret_cast< const quint16* >(s.name3), 2);
+			appendUcs2Block(out, s, offsetof(fat::LfnEntry, name1), 5);
+			appendUcs2Block(out, s, offsetof(fat::LfnEntry, name2), 6);
+			appendUcs2Block(out, s, offsetof(fat::LfnEntry, name3), 2);
 		}
 		return out;
 	}
@@ -314,7 +316,7 @@ quint64 fat::FatFileSystem::findFreeDirSlotOffset(const QSharedPointer< DirEntry
 		if (!imageFile.seek(baseOff))
 			return 0;
 		QByteArray buf = imageFile.read(bytes);
-		if (buf.size() != bytes)
+		if (quint64(buf.size()) != bytes)
 			return 0;
 
 		int run = 0;

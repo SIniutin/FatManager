@@ -272,6 +272,8 @@ QVector< FileInfo > RightPanel::collectSelection() const
 
 void RightPanel::receiveFiles(const QVector< FileInfo > &files, bool move)
 {
+	Q_UNUSED(move)
+
 	if (!model || !fat)
 		return;
 

@@ -1,6 +1,7 @@
 #include "model/fatparser/DirEntry.hpp"
 
 #include <QByteArray>
+#include <QTimeZone>
 #include <QtEndian>
 
 using namespace fat;
@@ -13,6 +14,15 @@ static inline quint16 le16at(const quint16 byte)
 static inline quint32 le32at(const quint32 byte)
 {
 	return qFromLittleEndian< quint32 >(byte);
+}
+
+static inline QDateTime utcDateTime(const QDate& date, const QTime& time)
+{
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+	return QDateTime(date, time, QTimeZone::UTC);
+#else
+	return QDateTime(date, time, Qt::UTC);
+#endif
 }
 
 DirEntry::DirEntry(const FatEntry& entry, WeakPtr parent_, const QString& lfn, quint64 offset_) :
@@ -107,7 +117,7 @@ QDateTime DirEntry::dosDateTime(quint16 date, quint16 time, int tenths100)
 		second = 59;
 
 	QTime t(hour, minute, second, ms);
-	return QDateTime(d, t, Qt::UTC);
+	return utcDateTime(d, t);
 }
 
 QDate DirEntry::dosDate(quint16 date)
@@ -130,7 +140,7 @@ void DirEntry::initTimesFromRaw()
 	if (accDate != 0)
 	{
 		QDate d = dosDate(accDate);
-		accessedUTC = QDateTime(d, QTime(0, 0, 0), Qt::UTC);
+		accessedUTC = utcDateTime(d, QTime(0, 0, 0));
 	}
 	else
 	{

@@ -25,8 +25,6 @@ namespace fat
 			if (offset + 2 >= data.size())
 				break;
 
-			quint16 word = quint8(data[offset]) | (quint16(quint8(data[offset + 1])) << 8);
-
 			quint32 entry;
 			if (i % 2 == 0)
 				entry = (quint8(data[offset]) | (quint16(quint8(data[offset + 1])) << 8)) & 0x0FFF;
@@ -305,6 +303,8 @@ namespace fat
 				break;
 			case Type::FAT32:
 				m_entries[prev] = 0x0FFFFFFF;
+				break;
+			case Type::Unknown:
 				break;
 			}
 		}

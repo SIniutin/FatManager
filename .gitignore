@@ -1,6 +1,16 @@
 # Ignore everything.
 *
 
+# Ignore CMake build artifacts.
+CMakeCache.txt
+CMakeFiles/
+CTestTestfile.cmake
+DartConfiguration.tcl
+Testing/
+Makefile
+cmake_install.cmake
+*_autogen/
+
 # Do not ignore source files.
 !*.cpp
 !*.cc
@@ -58,4 +68,4 @@
 
 !tests
 !tests/test_fatparser.cpp
-!tests/test_fatparser.cpp
+!tests/CMakeLists.txt
